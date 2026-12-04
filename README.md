@@ -21,6 +21,19 @@ or endorsed by Microsoft or GitHub.
 The local folder, package name and internal extension/command IDs retain their
 original names for compatibility with existing settings and browser pairing.
 
+## Screenshots
+
+The real interface and resume preview, shown with fictional candidates/jobs and
+simulated AI responses. Scores and application statuses are illustrative; no real
+application was submitted and no personal resume or pairing token is shown.
+Click an image to view it at full size.
+
+| Job matching and evidence | Formatted resume preview |
+| --- | --- |
+| <a href="docs/images/job-matching.png"><img src="docs/images/job-matching.png" alt="JobFitPilot demo job match with evidence, gaps and preparation actions" width="360"></a> | <a href="docs/images/resume-preview.png"><img src="docs/images/resume-preview.png" alt="Formatted resume preview for fictional candidate Alex Example" width="360"></a> |
+| **Local PDF resume library** | **Manual application tracker** |
+| <a href="docs/images/resume-library.png"><img src="docs/images/resume-library.png" alt="Original and job-specific tailored demo PDFs stored in the local resume library" width="360"></a> | <a href="docs/images/application-tracker.png"><img src="docs/images/application-tracker.png" alt="Fictional jobs with manually selected Preparing, Interview and Saved statuses" width="360"></a> |
+
 ## What works in this first version
 
 - Read the selected job on LinkedIn or common job-description pages. Review the
