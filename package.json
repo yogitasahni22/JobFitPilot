@@ -1,0 +1,46 @@
+{
+  "name": "local-job-copilot",
+  "version": "0.4.0",
+  "displayName": "JobFitPilot Companion",
+  "description": "Connect JobFitPilot to a model you select in VS Code for job matching and resume tailoring.",
+  "publisher": "local-job-tools",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yogitasahni22/JobFitPilot.git"
+  },
+  "type": "module",
+  "engines": { "vscode": "^1.95.0" },
+  "main": "./companion/extension.cjs",
+  "extensionKind": ["ui"],
+  "categories": ["Other"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Start the companion in a trusted, local VS Code window."
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "localJobCopilot.start", "title": "JobFitPilot: Start Companion" },
+      { "command": "localJobCopilot.stop", "title": "JobFitPilot: Stop Companion" },
+      { "command": "localJobCopilot.copyToken", "title": "JobFitPilot: Copy Pairing Token" }
+    ]
+  },
+  "scripts": {
+    "build:pdf": "node build-pdf.cjs",
+    "pretest": "npm run build:pdf",
+    "prepackage": "npm run build:pdf",
+    "test": "node --test",
+    "check": "node --check background.js && node --check core.js && node --check page.js && node --check panel.js && node --check resume.js && node --check resume-pdf.js && node --check resume-library.js && node --check companion/extension.cjs && node --check companion/server.js && node --check companion/model.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --out local-job-copilot-companion.vsix"
+  },
+  "devDependencies": { "@vscode/vsce": "^3.0.0", "pdf-lib": "^1.17.1" },
+  "overrides": {
+    "@vscode/vsce": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.9"
+    }
+  }
+}

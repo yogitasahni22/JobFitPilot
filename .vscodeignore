@@ -1,0 +1,16 @@
+.git/**
+.vscode/**
+node_modules/**
+tests/**
+*.vsix
+package-lock.json
+.gitignore
+.npmrc
+build-pdf.cjs
+.env
+.env.*
+*.pem
+*.key
+*.pdf
+*.docx
+*.log

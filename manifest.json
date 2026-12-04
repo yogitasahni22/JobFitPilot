@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "JobFitPilot",
+  "version": "0.4.0",
+  "description": "AI job matching, resume tailoring and reviewed application assistance with VS Code companion or local Ollama.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "host_permissions": ["http://localhost:11434/*", "http://127.0.0.1:43127/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open JobFitPilot"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://localhost:11434 http://127.0.0.1:43127"
+  }
+}

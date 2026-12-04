@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobFitPilot</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <span class="badge">YOUR JOB SEARCH / YOUR CONTROL</span>
+    <h1>JobFitPilot<span>.</span></h1>
+    <p>Your next role. Your data. Your decision.</p>
+  </header>
+  <nav aria-label="Sections">
+    <button data-tab="job" aria-pressed="true">This job</button>
+    <button data-tab="profile" aria-pressed="false">Profile</button>
+    <button data-tab="tracker" aria-pressed="false">Tracker</button>
+    <button data-tab="resumes" aria-pressed="false">Resumes</button>
+  </nav>
+  <p id="notice" role="status" aria-live="polite">Start by saving your resume in Profile.</p>
+  <main>
+    <section id="job">
+      <div class="section-title"><h2>Explore the fit</h2><button id="read-job">Read current page</button></div>
+      <p class="hint">Open a job, then click Read. Check the extracted text before using AI. Unsupported pages can be pasted below.</p>
+      <label>Job title<input id="job-title" placeholder="Senior Software Engineer"></label>
+      <label>Company<input id="job-company" placeholder="Company name"></label>
+      <label>Job URL<input id="job-url" type="url" placeholder="https://..."></label>
+      <label>Job description<textarea id="job-description" rows="7" placeholder="Read a page or paste the job description here."></textarea></label>
+      <button id="score" class="primary ai">Check my match <span>&rarr;</span></button>
+      <article id="match" hidden>
+        <div class="score-line"><strong id="score-value"></strong><span> / 100<br>Estimated fit, not a hiring prediction</span></div>
+        <p id="score-summary"></p>
+        <h3>Evidence of fit</h3><ul id="strengths"></ul>
+        <h3>Gaps to review</h3><ul id="gaps"></ul>
+      </article>
+      <h2>Prepare with confidence</h2>
+      <div class="grid prepare-actions">
+        <button id="tailor" class="ai">Tailor resume</button>
+        <button id="letter" class="ai">Draft cover letter</button>
+        <button id="paste-resume">Paste an existing resume draft</button>
+      </div>
+      <div id="draft-area" hidden>
+        <label id="draft-label" for="draft">Draft - review every claim</label>
+        <textarea id="draft" rows="14"></textarea>
+        <div class="draft-actions">
+          <button id="preview-resume" hidden>Preview resume</button>
+          <button id="save-tailored-pdf" hidden>Save PDF for this job</button>
+          <button id="download-draft">Download draft (.txt)</button>
+        </div>
+        <p class="hint">Edit the draft above before previewing or downloading. Verify all facts and remove any remaining AI commentary.</p>
+        <details id="draft-notes-area" hidden>
+          <summary>Gaps to review (not included in the resume)</summary>
+          <pre id="draft-notes"></pre>
+        </details>
+      </div>
+      <h2>Apply on your terms</h2>
+      <p class="hint">Contact autofill and reviewed PDF attachment only. No screening answers, checkboxes or automatic submissions. Site rules still apply.</p>
+      <button id="preview">Preview contact autofill</button>
+      <div id="fill-preview" hidden>
+        <p>These details will be shared with the open website. Uncheck any you do not want to fill.</p>
+        <div id="fill-fields"></div>
+        <button id="fill" class="primary">Fill selected fields</button>
+      </div>
+      <h3>Attach a saved resume</h3>
+      <p id="resume-file-notice" role="status" aria-live="polite" hidden></p>
+      <p class="hint">Choose Original or a job-specific Tailored PDF, review the exact saved file and the website's upload field, then approve. Websites may upload it immediately. Existing files are never replaced.</p>
+      <label>Resume to attach<select id="resume-choice"><option value="">Choose a saved PDF</option></select></label>
+      <button id="review-resume-file">Review selected PDF</button>
+      <button id="prepare-resume-attachment">Find resume upload fields</button>
+      <div id="resume-attachment-review" hidden>
+        <p id="resume-attachment-summary"></p>
+        <label>Upload field<select id="resume-upload-field"></select></label>
+        <label class="check"><input id="approve-resume-file" type="checkbox">I reviewed this PDF and approve sharing it with this website.</label>
+        <button id="attach-resume-file" class="primary">Attach selected PDF - do not submit</button>
+      </div>
+      <button id="save-job">+ Save to tracker</button>
+    </section>
+    <section id="profile" hidden>
+      <h2>Your local profile</h2>
+      <p class="hint">Stored in this browser profile, not synced. Local storage is not encrypted. Avoid sensitive identifiers; do not use a shared browser profile.</p>
+      <form id="profile-form">
+        <div class="grid">
+          <label>First name<input name="firstName" autocomplete="given-name"></label>
+          <label>Last name<input name="lastName" autocomplete="family-name"></label>
+        </div>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        <label>LinkedIn URL<input name="linkedin" type="url"></label>
+        <label>GitHub URL<input name="github" type="url"></label>
+        <label>Portfolio URL<input name="portfolio" type="url"></label>
+        <label>Resume text<textarea name="resume" rows="14" placeholder="Paste the plain text of your resume. PDF/DOCX parsing is not included."></textarea></label>
+        <label>AI provider
+          <select name="provider" id="provider">
+            <option value="vscode">VS Code companion (Copilot)</option>
+            <option value="ollama">Ollama (local AI)</option>
+          </select>
+        </label>
+        <div id="companion-settings">
+          <p class="hint">No model download. Your resume and job text go through VS Code to Copilot's hosted service. Account permissions, quotas and possible plan charges apply.</p>
+          <label>Pairing token<input name="companionToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste from VS Code: Copy Pairing Token"></label>
+          <p class="hint">Token stays in this browser session only. Restarting the companion creates a new token. The model is selected in VS Code, not in this chat.</p>
+        </div>
+        <div id="ollama-settings" hidden>
+          <label>Ollama model<input name="model" placeholder="qwen2.5:7b"></label>
+        </div>
+        <button type="button" id="test-ai">Check AI connection</button>
+        <p id="profile-notice" role="status" aria-live="polite" hidden></p>
+        <button class="primary" type="submit">Save profile locally</button>
+      </form>
+      <details>
+        <summary>VS Code companion setup</summary>
+        <p>Install the project's companion VSIX in VS Code. Run <strong>JobFitPilot: Start Companion</strong> from the Command Palette, pair this browser extension ID, approve model access and select an available model.</p>
+        <p>Run <strong>JobFitPilot: Copy Pairing Token</strong>, paste it above, check the connection, and save your profile. Keep that VS Code window open.</p>
+        <p id="extension-origin"></p>
+        <p>Run <strong>JobFitPilot: Stop Companion</strong> to disconnect. See the project README for installation instructions.</p>
+      </details>
+      <details>
+        <summary>Optional Ollama setup</summary>
+        <p>Install Ollama from ollama.com. Quit its tray app before configuring its origin.</p>
+        <p>Run in PowerShell, replacing the origin below with this extension's actual ID:</p>
+        <code>$env:OLLAMA_ORIGINS="chrome-extension://YOUR_EXTENSION_ID"<br>ollama serve</code>
+        <p>In another terminal: <code>ollama pull qwen2.5:7b</code></p>
+        <p>See the project README for full instructions. Models need disk space and may run slowly on CPU.</p>
+      </details>
+      <button id="delete-data" class="danger">Delete all local JobFitPilot data</button>
+    </section>
+    <section id="tracker" hidden>
+      <div class="section-title"><h2>Your pipeline</h2><button id="export">Export JSON</button></div>
+      <p class="hint">Status changes are manual. Nothing is marked Applied unless you choose it.</p>
+      <div id="jobs"></div>
+    </section>
+    <section id="resumes" hidden>
+      <h2>Your local resume library</h2>
+      <p id="library-notice" role="status" aria-live="polite" hidden></p>
+      <p class="hint">PDFs stay in this browser profile without cloud syncing or encryption. Maximum 5 MB per file. One original and one tailored PDF per job; a new save replaces that job's previous PDF. Review every generated PDF before attaching.</p>
+      <label>Save / replace original PDF<input id="original-pdf" type="file" accept=".pdf,application/pdf"></label>
+      <label>Import tailored PDF for the job in This job<input id="import-tailored-pdf" type="file" accept=".pdf,application/pdf"></label>
+      <p class="hint">Imported PDFs do not populate the AI resume text in Profile. Tailoring automatically saves a generated PDF when the job title and URL are set. After editing a draft, click Save PDF for this job again.</p>
+      <button id="refresh-resume-library">Refresh saved PDFs</button>
+      <div id="resume-library"></div>
+    </section>
+  </main>
+  <dialog id="resume-preview" aria-labelledby="resume-preview-title" aria-describedby="resume-preview-status">
+    <div class="section-title">
+      <h2 id="resume-preview-title">Resume preview</h2>
+      <button id="close-resume-preview">Close preview</button>
+    </div>
+    <p id="resume-preview-status" role="status"></p>
+    <p class="hint">Overleaf-style A4 layout: Times font, centered header, ruled sections and aligned role dates. The second recognized role starts a new printed page. Choose Save as PDF and turn off browser headers and footers. Pagination may differ from LaTeX.</p>
+    <iframe id="resume-frame" title="Formatted resume" sandbox="allow-same-origin allow-modals" referrerpolicy="no-referrer"></iframe>
+    <button id="print-resume" class="primary" disabled>Print / Save as PDF</button>
+  </dialog>
+  <dialog id="saved-pdf-preview" aria-labelledby="saved-pdf-title">
+    <div class="section-title"><h2 id="saved-pdf-title">Saved PDF</h2><button id="close-saved-pdf">Close PDF</button></div>
+    <p id="saved-pdf-description"></p>
+    <p class="hint">If the PDF viewer is unavailable, download this saved file to review it manually.</p>
+    <iframe id="saved-pdf-frame" title="Saved resume PDF"></iframe>
+    <button id="download-saved-pdf">Download this PDF</button>
+  </dialog>
+  <footer>Choose your AI provider. Always review before submitting.</footer>
+</body>
+</html>
